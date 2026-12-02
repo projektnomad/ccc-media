@@ -45,5 +45,5 @@ q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0;
  document.querySelectorAll('[data-q]').forEach(el=>{const ok=!v||el.dataset.q.includes(v);el.style.display=ok?'':'none';if(ok&&v)n++});
  document.querySelectorAll('.sec').forEach(s=>{s.style.display=!v||s.querySelector('[data-q]:not([style*="none"])')?'':'none'});
  none.hidden=!v||n>0;qa.href='https://www.amazon.com/s?k='+encodeURIComponent(v)+'&tag='+T};
-if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t){const m=t.closest('.more');if(m){m.hidden=false;m.nextElementSibling&&m.nextElementSibling.remove()}if(t.tagName==='DETAILS')t.open=true;setTimeout(()=>t.scrollIntoView({block:'center'}),50)}}
+if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t){const m=t.closest('.more');if(m){m.hidden=false;m.nextElementSibling&&m.nextElementSibling.remove()}if(t.tagName==='DETAILS')t.open=true;t.querySelector('img')&&(t.querySelector('img').loading='eager');[60,700,1500].forEach(d=>setTimeout(()=>t.scrollIntoView({block:'center'}),d))}}
 </script></body></html>
